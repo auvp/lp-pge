@@ -20,6 +20,7 @@ No fim de `pge.html`, o objeto `CONFIG`:
 - `semCors`: `true` se o destino não devolver cabeçalhos CORS (o envio segue, sem conferir a resposta).
 - `checkoutUrl`: quando existir, todos os botões de CTA passam a levar ao checkout.
 - `politicaUrl`: link da política de privacidade no consentimento.
+- `videoYoutube`: link ou ID da VSL no YouTube. Vazio, a seção do vídeo não aparece.
 
 ### Leads no Google Sheets
 
@@ -35,7 +36,15 @@ Se você alterar o script depois, publique de novo em **Implantar → Gerenciar 
 
 A planilha guarda nome, e-mail e telefone: deixe o compartilhamento restrito a quem trata os leads. Envios com o campo invisível `site` preenchido (robôs) recebem "ok", mas não são gravados.
 
-GA4: o código não instala o GA4. Se `gtag` ou o `dataLayer` do GTM já estiverem na página, dispara `pge_clique_cta` e `generate_lead`.
+GA4: o código não instala o GA4. Se `gtag` ou o `dataLayer` do GTM já estiverem na página, dispara `pge_clique_cta`, `pge_video_play` e `generate_lead`.
+
+### VSL (segunda dobra)
+
+1. Suba o vídeo no YouTube como **público** ou **não listado** (privado não toca no site) e deixe a **incorporação permitida**.
+2. Use [fotos/youtube-miniatura.jpg](fotos/youtube-miniatura.jpg) como miniatura.
+3. Cole o link em `CONFIG.videoYoutube`. O player só carrega no clique, então não pesa na abertura da página.
+
+A prévia usa uma cópia leve em `video/pge-hero-previa.mp4`, que fica fora do Git. O `pge.html` não aponta para ela.
 
 ## Prévia local
 
@@ -43,17 +52,7 @@ GA4: o código não instala o GA4. Se `gtag` ou o `dataLayer` do GTM já estiver
 node scripts/preview.mjs
 ```
 
-Abre em `http://localhost:3001`, simulando a página Canvas com estilos de tema propositalmente hostis e um webhook de teste. A versão B fica em `http://localhost:3001/b`.
-
-## Versão B
-
-[pge-b.html](pge-b.html) é a mesma página com o hero antigo: foto da mesa de reunião e malha animada da marca. Ela é gerada a partir do `pge.html` (o hero vem do commit `1cf83d7`) e não deve ser editada à mão. Depois de mudar o `pge.html`, rode:
-
-```bash
-node scripts/versao-b.mjs
-```
-
-Para publicar a B no Elementor, cole o `pge-b.html` no widget HTML do mesmo jeito que o `pge.html`. Na prévia da Vercel, ela fica em `/b`.
+Abre em `http://localhost:3001`, simulando a página Canvas com estilos de tema propositalmente hostis e um webhook de teste.
 
 ## Pendências
 
